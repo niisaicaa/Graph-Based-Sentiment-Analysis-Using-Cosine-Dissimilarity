@@ -82,36 +82,13 @@ The clustering step uses the default K-Means objective in scikit-learn. Cosine s
 
 ### 6. Graph Construction using Cosine Dissimilarity
 
-Each comment is represented as a vertex in an undirected graph:
+Each comment is represented as a vertex in an undirected graph, $G=(V,E)$.
 
-$$
-G = (V,E)
-$$
+The cosine similarity between two non-zero vectors $x_i$ and $x_j$ is $\mathrm{sim}(x_i,x_j)=\frac{x_i^\top x_j}{\|x_i\|\,\|x_j\|}$.
 
-The cosine similarity between two non-zero vectors $x_i$ and $x_j$ is:
+For this analysis, cosine dissimilarity is defined as $d_{\mathrm{cos}}(x_i,x_j)=1-\mathrm{sim}(x_i,x_j)$.
 
-$$
-\operatorname{sim}(x_i,x_j)
-=
-\frac{x_i^\top x_j}
-{\|x_i\|\,\|x_j\|}
-$$
-
-For this analysis, cosine dissimilarity is defined as:
-
-$$
-d_{\cos}(x_i,x_j)
-=
-1-\operatorname{sim}(x_i,x_j)
-$$
-
-An edge is added between two distinct comments when:
-
-$$
-(i,j)\in E
-\quad\Longleftrightarrow\quad
-d_{\cos}(x_i,x_j)\leq 0.85
-$$
+An edge is added between two distinct comments when $(i,j)\in E \Longleftrightarrow d_{\mathrm{cos}}(x_i,x_j)\leq 0.85$.
 
 Therefore, a smaller cosine dissimilarity indicates greater similarity between the corresponding TF-IDF representations.
 
